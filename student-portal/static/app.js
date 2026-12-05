@@ -230,9 +230,10 @@ function switchPage(pageId) {
         document.getElementById(`page-${p}`).classList.toggle("hidden", p !== pageId);
         const navBtn = document.getElementById(`nav-${p}`);
         if (navBtn) {
+            const layoutCls = p === "management" ? "justify-between" : "justify-start gap-3";
             navBtn.className = p === pageId
-                ? "nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm transition cursor-pointer"
-                : "nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer";
+                ? `nav-item w-full flex items-center ${layoutCls} px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm transition cursor-pointer`
+                : `nav-item w-full flex items-center ${layoutCls} px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer`;
         }
     });
 
@@ -763,6 +764,7 @@ function renderManagementTable() {
     if (!mgmt || !Array.isArray(mgmt.data)) return;
 
     const finAvailable = mgmt.finance_available;
+    const isFinanceStaff = appState.currentUser?.role === "FINANCE_STAFF";
     const query = (document.getElementById("mgmtSearchInput")?.value || "").trim().toLowerCase();
     const majorFilter = document.getElementById("mgmtMajorFilter")?.value || "ALL";
     const statusFilter = document.getElementById("mgmtStatusFilter")?.value || "ALL";
@@ -788,39 +790,45 @@ function renderManagementTable() {
     });
 
     document.getElementById("managementTableBody").innerHTML = filtered.map(({ academic: s, finance: f }) => {
-        const finStatus = !finAvailable || !f
-            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">Bảo trì</span>`
-            : (f.debt > 0
-                ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">Còn nợ</span>`
-                : (f.amount === 0
-                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Bảo lưu</span>`
-                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Hoàn thành</span>`));
+        const academicBadgeClass = s.academic_status === "Đang học"
+            ? "bg-emerald-50 text-emerald-700"
+            : s.academic_status === "Bảo lưu"
+                ? "bg-amber-50 text-amber-700"
+                : "bg-rose-50 text-rose-700";
 
-        const payBtn = finAvailable && f && f.debt > 0
-            ? `<button onclick="openPaymentModal('${escapeHtml(s.student_id)}')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">Thu HP</button>`
+        const finStatus = !finAvailable || !f
+            ? `<span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">Bảo trì</span>`
+            : (f.debt > 0
+                ? `<span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">Còn nợ</span>`
+                : (f.amount === 0
+                    ? `<span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Bảo lưu</span>`
+                    : `<span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Hoàn thành</span>`));
+
+        const payBtn = isFinanceStaff && finAvailable && f && f.debt > 0
+            ? `<button onclick="openPaymentModal('${escapeHtml(s.student_id)}')" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">Thu HP</button>`
             : "";
 
         return `
             <tr class="hover:bg-slate-50/90 transition">
-                <td class="py-3.5 px-5 font-semibold text-slate-900">${escapeHtml(s.student_id)}</td>
-                <td class="py-3.5 px-5">
-                    <div class="font-semibold text-slate-900">${escapeHtml(s.full_name)}</div>
-                    <div class="text-xs text-slate-500">${escapeHtml(s.dob)} • ${escapeHtml(s.gender)}</div>
+                <td class="py-3.5 px-4 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(s.student_id)}</td>
+                <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(s.full_name)}</div>
+                    <div class="text-xs text-slate-500 whitespace-nowrap">${escapeHtml(s.dob)} • ${escapeHtml(s.gender)}</div>
                 </td>
-                <td class="py-3.5 px-5 text-xs">
+                <td class="py-3.5 px-4 text-xs">
                     <div class="font-medium text-slate-800">${escapeHtml(s.major)}</div>
-                    <div class="text-slate-500">${escapeHtml(s.class_name)}</div>
+                    <div class="text-slate-500">${escapeHtml(s.class_name)} • GPA ${Number(s.gpa).toFixed(2)}</div>
                 </td>
-                <td class="py-3.5 px-5 text-xs">
-                    <span class="px-2 py-0.5 rounded-md ${s.academic_status === "Đang học" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"} font-medium">${escapeHtml(s.academic_status)}</span>
+                <td class="py-3.5 px-4 text-xs whitespace-nowrap">
+                    <span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full ${academicBadgeClass} font-semibold">${escapeHtml(s.academic_status)}</span>
                 </td>
-                <td class="py-3.5 px-5 text-right text-xs font-medium">${finAvailable && f ? formatCurrency(f.amount) : "—"}</td>
-                <td class="py-3.5 px-5 text-right text-xs font-bold ${f?.debt > 0 ? "text-rose-600" : "text-slate-700"}">${finAvailable && f ? formatCurrency(f.debt) : "—"}</td>
-                <td class="py-3.5 px-5">${finStatus}</td>
-                <td class="py-3.5 px-5 text-right">
+                <td class="py-3.5 px-4 text-right text-xs font-medium whitespace-nowrap">${finAvailable && f ? formatCurrency(f.amount) : "—"}</td>
+                <td class="py-3.5 px-4 text-right text-xs font-bold whitespace-nowrap ${f?.debt > 0 ? "text-rose-600" : "text-slate-700"}">${finAvailable && f ? formatCurrency(f.debt) : "—"}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap">${finStatus}</td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1.5">
                         ${payBtn}
-                        <button onclick="viewStudentInDashboard('${escapeHtml(s.student_id)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                        <button onclick="viewStudentInDashboard('${escapeHtml(s.student_id)}')" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
                             Chi tiết
                         </button>
                     </div>

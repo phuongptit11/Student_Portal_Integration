@@ -181,8 +181,8 @@ Khi truy cập `http://localhost:5000`, màn hình **Đăng nhập / Đăng ký*
 | :--- | :---: | :---: | :---: | :--- |
 | **Sinh viên** (`STUDENT`) | `sv001` | `123456` | `SV001` | Xem hồ sơ học tập, bảng điểm, học phí &amp; biên lai của `SV001` (đã đóng đủ). |
 | **Sinh viên (Còn nợ)** (`STUDENT`) | `sv002` | `123456` | `SV002` | Xem hồ sơ `SV002` (còn nợ 7.000.000đ) và thực hiện **Thanh toán trực tuyến VietQR**. |
-| **Cán bộ Phòng Tài chính** (`FINANCE_STAFF`) | `taichinh` | `123456` | Toàn trường | Tra cứu mọi sinh viên, mở tab **Quản lý SV &amp; Công nợ**, xác nhận **Thu HP tại quầy**, xuất báo cáo `.CSV`. |
-| **Quản trị Đào tạo** (`ACADEMIC_ADMIN`) | `daotao` | `123456` | Toàn trường | Tra cứu mọi sinh viên, theo dõi tổng quan học vụ liên thông tài chính toàn trường, xuất báo cáo `.CSV`. |
+| **Cán bộ Phòng Tài chính** (`FINANCE_STAFF`) | `taichinh` | `123456` | Toàn trường | Tra cứu mọi sinh viên, mở tab **Quản lý SV &amp; Công nợ**, có quyền **Thu HP** (gạch nợ tại quầy) và xuất báo cáo `.CSV`. |
+| **Quản trị Đào tạo** (`ACADEMIC_ADMIN`) | `daotao` | `123456` | Toàn trường | Tra cứu mọi sinh viên, giám sát hồ sơ, GPA, học vụ liên thông công nợ toàn trường và xuất `.CSV` (**không** có quyền thu tiền học phí). |
 
 ---
 
