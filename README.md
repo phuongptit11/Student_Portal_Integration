@@ -55,7 +55,7 @@ sequenceDiagram
         P->>F: GET /api/v1/tuitions/SV001
         F--xP: ConnectionRefused / 503 Service Unavailable
     end
-    P-->>SV: Hiển thị đầy đủ Đào tạo + Cảnh báo vàng "Hệ thống học phí đang bảo trì"
+    P-->>SV: Hiển thị đầy đủ Đào tạo + Cảnh báo vàng "Hệ thống Cổng thanh toán đang bảo trì định kỳ"
 ```
 
 ---
@@ -84,9 +84,10 @@ D:\Student_Portal_Integration\
 │   ├── app.py                      # FastAPI Server + Payment + Chaos Toggle 503
 │   └── requirements.txt
 ├── student-portal/                 # Cổng thông tin Portal (Port 5000 - Thành viên 3)
-│   ├── templates/index.html        # Giao diện Bootstrap 5 Responsive
-│   ├── static/style.css            # Giao diện hiện đại + khung cảnh báo chịu lỗi
-│   ├── static/app.js               # Render dữ liệu, thanh toán & Live API Trace
+│   ├── data/users.json             # Tài khoản đăng nhập/đăng ký 3 phân quyền
+│   ├── templates/index.html        # Giao diện Tailwind CSS Responsive (Đăng nhập & Dashboard)
+│   ├── static/style.css            # Stylesheet dự phòng (UI hiện dùng Tailwind CSS)
+│   ├── static/app.js               # Render dữ liệu, thanh toán VietQR, biên lai PDF & xuất CSV
 │   ├── server.py                   # BFF Gateway gọi song song 5001 & 5002
 │   └── requirements.txt
 ├── postman/                        # Bộ kiểm thử tự động Postman (Thành viên 2)
@@ -116,15 +117,19 @@ D:\Student_Portal_Integration\
 | `GET` | `/api/v1/tuitions/{student_id}` | Tra cứu học phí, học bổng, công nợ, lịch sử | `200`, `400`, `404`, `503` |
 | `POST` | `/api/v1/tuitions/{student_id}/pay` | Thanh toán học phí (`{"amount": 7000000}`) | `200`, `400`, `404`, `503` |
 | `POST` | `/api/v1/chaos/toggle` | Bật/tắt giả lập lỗi `503` (`{"enabled": true}`) | `200` |
+| `GET` | `/api/v1/chaos/status` | Kiểm tra trạng thái chế độ giả lập lỗi `503` | `200` |
 | `GET` | `/health` | Kiểm tra trạng thái dịch vụ | `200`, `503` |
 
 ### C. Student Portal BFF (`http://localhost:5000`)
 | Method | Endpoint | Mô tả |
 | :---: | :--- | :--- |
-| `GET` | `/` | Giao diện Đăng nhập / Đăng ký &amp; Portal Dashboard |
+| `GET` | `/` | Giao diện Đăng nhập / Đăng ký & Portal Dashboard |
 | `POST` | `/api/auth/login`, `/api/auth/register` | Xác thực và đăng ký tài khoản theo 3 phân quyền |
-| `GET` | `/api/portal/dashboard/{student_id}` | Gọi song song Academic &amp; Finance, trả dữ liệu tổng hợp |
-| `GET` | `/api/portal/management/overview` | Tổng hợp danh sách sinh viên &amp; công nợ toàn trường |
+| `POST` | `/api/auth/logout` | Đăng xuất và xóa phiên làm việc (`portal_session`) |
+| `GET` | `/api/auth/me` | Lấy thông tin tài khoản đang đăng nhập |
+| `GET` | `/api/portal/students` | Lấy danh sách sinh viên từ Academic Service để gợi ý tìm kiếm |
+| `GET` | `/api/portal/dashboard/{student_id}` | Gọi song song Academic & Finance, trả dữ liệu tổng hợp |
+| `GET` | `/api/portal/management/overview` | Tổng hợp danh sách sinh viên & công nợ toàn trường |
 | `POST` | `/api/portal/tuitions/{student_id}/pay` | Chuyển tiếp thanh toán học phí tới Finance Service |
 
 ---
@@ -132,7 +137,7 @@ D:\Student_Portal_Integration\
 ## 5. Hướng dẫn Cài đặt & Chạy Dự án
 
 ### Yêu cầu môi trường
-- **Python 3.10+** (đã kiểm tra chạy tốt trên Python 3.14).
+- **Python 3.10+** (đã kiểm thử thực tế trên Python 3.11.4).
 - Cài đặt thư viện (nếu máy chưa có):
 ```powershell
 pip install fastapi uvicorn httpx jinja2 pydantic
@@ -179,9 +184,9 @@ Khi truy cập `http://localhost:5000`, màn hình **Đăng nhập / Đăng ký*
 
 | Phân quyền (Role) | Tên đăng nhập | Mật khẩu | MSSV gắn kết | Quyền hạn thao tác trên Portal |
 | :--- | :---: | :---: | :---: | :--- |
-| **Sinh viên** (`STUDENT`) | `sv001` | `123456` | `SV001` | Xem hồ sơ học tập, bảng điểm, học phí &amp; biên lai của `SV001` (đã đóng đủ). |
+| **Sinh viên** (`STUDENT`) | `sv001` | `123456` | `SV001` | Xem hồ sơ học tập, bảng điểm, học phí & biên lai của `SV001` (đã đóng đủ). |
 | **Sinh viên (Còn nợ)** (`STUDENT`) | `sv002` | `123456` | `SV002` | Xem hồ sơ `SV002` (còn nợ 7.000.000đ) và thực hiện **Thanh toán trực tuyến VietQR**. |
-| **Cán bộ Phòng Tài chính** (`FINANCE_STAFF`) | `taichinh` | `123456` | Toàn trường | Tra cứu mọi sinh viên, mở tab **Quản lý SV &amp; Công nợ**, có quyền **Thu HP** (gạch nợ tại quầy) và xuất báo cáo `.CSV`. |
+| **Cán bộ Phòng Tài chính** (`FINANCE_STAFF`) | `taichinh` | `123456` | Toàn trường | Tra cứu mọi sinh viên, mở tab **Quản lý SV & Công nợ**, có quyền **Thu HP** (gạch nợ tại quầy) và xuất báo cáo `.CSV`. |
 | **Quản trị Đào tạo** (`ACADEMIC_ADMIN`) | `daotao` | `123456` | Toàn trường | Tra cứu mọi sinh viên, giám sát hồ sơ, GPA, học vụ liên thông công nợ toàn trường và xuất `.CSV` (**không** có quyền thu tiền học phí). |
 
 ---
@@ -189,16 +194,16 @@ Khi truy cập `http://localhost:5000`, màn hình **Đăng nhập / Đăng ký*
 ## 7. Kịch bản Demo 5 Bước Đạt Điểm Tối Đa
 
 1. **Bước 1 — Chứng minh 3 tiến trình độc lập:** Show 3 cửa sổ Terminal đang chạy trên 3 cổng `5001`, `5002`, `5000`.
-2. **Bước 2 — Demo Đăng nhập &amp; Happy Path:**
+2. **Bước 2 — Demo Đăng nhập & Happy Path:**
    - Đăng nhập tài khoản `sv002` / `123456` -> Xem Dashboard tổng hợp 2 cột (Đào tạo từ `5001`, Tài chính từ `5002`) -> Thử **Thanh toán trực tuyến ngay** để cập nhật công nợ về `0 VNĐ`.
-   - Đăng xuất và đăng nhập `taichinh` / `123456` để trình diễn tra cứu nhiều sinh viên và tab **Quản lý SV &amp; Công nợ** toàn trường.
-3. **Bước 3 — Demo Validation (HTTP 400 &amp; 404):**
-   - Ở tài khoản cán bộ/quản trị, gõ `ABCXYZ` vào ô tìm kiếm nhanh -> Portal hiển thị thông báo thân thiện về định dạng MSSV (`400 Bad Request` từ backend).
-   - Gõ `SV999` -> Hiển thị thông báo không tìm thấy hồ sơ (`404 Not Found` từ backend).
+   - Đăng xuất và đăng nhập `taichinh` / `123456` để trình diễn tra cứu nhiều sinh viên và tab **Quản lý SV & Công nợ** toàn trường.
+3. **Bước 3 — Demo Validation (HTTP 400 & 404):**
+   - Ở tài khoản cán bộ/quản trị, gõ `ABCXYZ` vào ô tìm kiếm nhanh rồi nhấn `Enter` -> Portal hiển thị thông báo thân thiện về định dạng MSSV (`400 Bad Request` từ backend).
+   - Gõ `SV999` rồi nhấn `Enter` -> Hiển thị thông báo không tìm thấy hồ sơ (`404 Not Found` từ backend).
 4. **Bước 4 — Demo Graceful Degradation (Điểm nhấn ăn 10):**
    - Bấm `Ctrl+C` trực tiếp tại cửa sổ Terminal của **Finance Service (Port 5002)**.
-   - Tải lại / tra cứu trên Portal -> Khung **Thông Tin Đào Tạo &amp; Học Vụ** vẫn hiển thị đầy đủ, trong khi khung **Thông Tin Học Phí &amp; Công Nợ** chuyển sang hộp cảnh báo màu vàng *"Hệ thống Cổng thanh toán đang bảo trì định kỳ"* mà **không bị sập trang**.
-5. **Bước 5 — Khôi phục &amp; Chạy Postman Collection:**
+   - Tải lại / tra cứu trên Portal -> Khung **Thông Tin Đào Tạo & Học Vụ** vẫn hiển thị đầy đủ, trong khi khung **Thông Tin Học Phí & Công Nợ** chuyển sang hộp cảnh báo màu vàng *"Hệ thống Cổng thanh toán đang bảo trì định kỳ"* mà **không bị sập trang**.
+5. **Bước 5 — Khôi phục & Chạy Postman Collection:**
    - Khởi động lại Finance Service (`python app.py`) -> Bấm **Thử kết nối lại** trên Portal -> Dữ liệu học phí hiển thị lại bình thường.
    - Mở Postman, import 2 file trong thư mục `postman/`, chọn Environment `Local_Environment` và bấm **Run Collection** để chứng minh **100% test cases PASS** (bao gồm `200`, `400`, `404`, `503`).
 

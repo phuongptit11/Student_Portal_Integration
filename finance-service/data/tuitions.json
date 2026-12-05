@@ -27,9 +27,9 @@
     "tuition_per_credit": 700000,
     "amount": 14000000,
     "scholarship_discount": 0,
-    "paid": 14000000,
-    "debt": 0,
-    "status": "ĐÃ HOÀN THÀNH",
+    "paid": 7000000,
+    "debt": 7000000,
+    "status": "CÒN NỢ HỌC PHÍ",
     "deadline": "2026-12-15",
     "payment_history": [
       {
@@ -38,13 +38,6 @@
         "amount": 7000000,
         "method": "Chuyển khoản ngân hàng",
         "note": "Đóng đợt 1 (50%)"
-      },
-      {
-        "transaction_id": "TXN-20261202185314",
-        "date": "2026-12-02 18:53:14",
-        "amount": 7000000,
-        "method": "Chuyển khoản VietQR",
-        "note": "Thanh toán trực tuyến qua Student Portal"
       }
     ]
   },
@@ -89,9 +82,9 @@
     "tuition_per_credit": 650000,
     "amount": 11700000,
     "scholarship_discount": 0,
-    "paid": 5000000,
-    "debt": 6700000,
-    "status": "CÒN NỢ HỌC PHÍ",
+    "paid": 11700000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
     "deadline": "2026-12-15",
     "payment_history": [
       {
@@ -100,6 +93,13 @@
         "amount": 5000000,
         "method": "Chuyển khoản VietQR",
         "note": "Đóng tạm ứng học phí"
+      },
+      {
+        "transaction_id": "TXN-20261205113435",
+        "date": "2026-12-05 11:34:35",
+        "amount": 6700000,
+        "method": "Thu trực tiếp tại quầy",
+        "note": "Thanh toán học phí HK1 - 2026"
       }
     ]
   },
