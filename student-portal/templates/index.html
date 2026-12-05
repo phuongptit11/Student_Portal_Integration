@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Thông Tin Đào Tạo &amp; Tài Chính | Đại Học Công Nghệ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            950: '#091124',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#1D4ED8',
+                            600: '#2563EB',
+                            50: '#EFF6FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen overflow-x-hidden">
+
+    <!-- ==================== 0. AUTHENTICATION SCREEN (LOGIN / REGISTER) ==================== -->
+    <div id="authScreen" class="min-h-screen bg-gradient-to-br from-slate-900 via-brand-950 to-blue-950 flex items-center justify-center p-4 sm:p-6">
+        <div class="max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200/20">
+
+            <!-- Left Info Panel -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-brand-900 via-slate-900 to-blue-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                <div class="relative z-10 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-lg tracking-tight">UNI PORTAL</div>
+                            <div class="text-xs text-blue-200/80">Đại Học Công Nghệ</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <h1 class="font-display text-2xl sm:text-3xl font-bold leading-snug">
+                            Cổng Thông Tin Đào Tạo &amp; Tài Chính Hợp Nhất
+                        </h1>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Tra cứu kết quả học tập, tiến độ tín chỉ, công nợ học phí và biên lai điện tử trên một nền tảng duy nhất theo phân quyền người dùng.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2 text-xs text-slate-200">
+                        <div class="flex items-center gap-3 bg-white/10 border border-white/10 rounded-2xl p-3">
+                            <i data-lucide="user-check" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+                            <span><strong>Sinh viên:</strong> Xem hồ sơ học tập, học phí &amp; thanh toán trực tuyến</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/10 border border-white/10 rounded-2xl p-3">
+                            <i data-lucide="wallet" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                            <span><strong>Phòng Tài chính:</strong> Quản lý công nợ, thu học phí &amp; xuất báo cáo</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/10 border border-white/10 rounded-2xl p-3">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-300 shrink-0"></i>
+                            <span><strong>Quản trị Đào tạo:</strong> Giám sát hồ sơ sinh viên toàn trường</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 pt-8 text-xs text-slate-400">
+                    Học kỳ 1 • Năm học 2026 - 2027
+                </div>
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-blue-500/15 blur-2xl pointer-events-none"></div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
+                <!-- Auth Mode Tabs -->
+                <div class="flex bg-slate-100 p-1 rounded-2xl mb-6">
+                    <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-900 shadow-2xs transition">
+                        Đăng nhập
+                    </button>
+                    <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-800 transition">
+                        Đăng ký tài khoản
+                    </button>
+                </div>
+
+                <!-- Error Alert -->
+                <div id="authErrorBox" class="hidden mb-4 rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-700 font-medium"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                    <div>
+                        <label for="loginUsername" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên đăng nhập</label>
+                        <input id="loginUsername" type="text" required placeholder="Nhập tên đăng nhập (VD: sv001, taichinh, daotao)"
+                            class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15">
+                    </div>
+                    <div>
+                        <label for="loginPassword" class="block text-xs font-semibold text-slate-700 mb-1.5">Mật khẩu</label>
+                        <input id="loginPassword" type="password" required placeholder="Nhập mật khẩu"
+                            class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                        Đăng nhập vào Cổng thông tin
+                    </button>
+
+                    <!-- Quick Fill Sample Accounts -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Điền nhanh tài khoản mẫu (Mật khẩu: 123456)</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="fillSampleLogin('sv001', '123456')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold text-left transition">
+                                <div>Sinh viên (SV001)</div>
+                                <div class="text-[10px] font-normal text-emerald-700">Đã hoàn thành học phí</div>
+                            </button>
+                            <button type="button" onclick="fillSampleLogin('sv002', '123456')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-semibold text-left transition">
+                                <div>Sinh viên (SV002)</div>
+                                <div class="text-[10px] font-normal text-rose-700">Còn nợ học phí</div>
+                            </button>
+                            <button type="button" onclick="fillSampleLogin('taichinh', '123456')" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold text-left transition">
+                                <div>Cán bộ Tài chính</div>
+                                <div class="text-[10px] font-normal text-blue-700">Quản lý thu &amp; công nợ</div>
+                            </button>
+                            <button type="button" onclick="fillSampleLogin('daotao', '123456')" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold text-left transition">
+                                <div>Quản trị Đào tạo</div>
+                                <div class="text-[10px] font-normal text-indigo-700">Quản lý hồ sơ toàn trường</div>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5">
+                    <div>
+                        <label for="regFullName" class="block text-xs font-semibold text-slate-700 mb-1">Họ và tên</label>
+                        <input id="regFullName" type="text" required placeholder="VD: Lê Hoàng Nam"
+                            class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="regUsername" class="block text-xs font-semibold text-slate-700 mb-1">Tên đăng nhập</label>
+                            <input id="regUsername" type="text" required placeholder="VD: sv003"
+                                class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="regPassword" class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu (tối thiểu 6 ký tự)</label>
+                            <input id="regPassword" type="password" required minlength="6" placeholder="••••••"
+                                class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="regRole" class="block text-xs font-semibold text-slate-700 mb-1">Phân quyền</label>
+                            <select id="regRole" onchange="toggleRegStudentId()" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500">
+                                <option value="STUDENT">Sinh viên</option>
+                                <option value="FINANCE_STAFF">Cán bộ Phòng Tài chính</option>
+                                <option value="ACADEMIC_ADMIN">Quản trị Đào tạo</option>
+                            </select>
+                        </div>
+                        <div id="regStudentIdGroup">
+                            <label for="regStudentId" class="block text-xs font-semibold text-slate-700 mb-1">Mã số sinh viên</label>
+                            <input id="regStudentId" type="text" placeholder="VD: SV003" value="SV003"
+                                class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer mt-2">
+                        Tạo tài khoản &amp; Đăng nhập
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN PORTAL APPLICATION SHELL ==================== -->
+    <div id="appShell" class="hidden min-h-screen flex w-full">
+
+        <!-- MOBILE SIDEBAR BACKDROP -->
+        <div id="mobileBackdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 lg:hidden"></div>
+
+        <!-- 1. LEFT NAVIGATION SIDEBAR -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-brand-900 text-slate-300 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0 shadow-xl lg:shadow-none">
+            <div>
+                <!-- Brand Logo -->
+                <div class="h-18 px-6 py-5 flex items-center justify-between border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-white text-base tracking-tight leading-tight">UNI PORTAL</div>
+                            <div class="text-[11px] text-slate-400 font-medium">Hệ thống Tích hợp Đại học</div>
+                        </div>
+                    </div>
+                    <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-slate-400 hover:text-white p-1">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Active User Card -->
+                <div class="px-4 pt-5 pb-2">
+                    <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-3.5 flex items-center gap-3">
+                        <div id="sidebarAvatar" class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-display font-bold flex items-center justify-center shrink-0">
+                            AN
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div id="sidebarUserName" class="text-sm font-semibold text-white truncate">Nguyễn Văn An</div>
+                            <div id="sidebarUserSub" class="text-xs text-slate-400 truncate">MSSV: SV001</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="px-4 py-4 space-y-1.5" aria-label="Sidebar Navigation">
+                    <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Không gian làm việc</div>
+
+                    <button onclick="switchPage('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm transition">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                        <span>Dashboard Tổng quan</span>
+                    </button>
+
+                    <button onclick="switchPage('academic')" id="nav-academic" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                        <span>Hồ sơ &amp; Kết quả Học tập</span>
+                    </button>
+
+                    <button onclick="switchPage('finance')" id="nav-finance" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                        <span>Cổng Học phí &amp; Thanh toán</span>
+                    </button>
+
+                    <!-- Admin / Finance Staff Only Menu -->
+                    <div id="adminMenuGroup" class="pt-4 hidden">
+                        <div class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Nghiệp vụ Quản trị</div>
+                        <button onclick="switchPage('management')" id="nav-management" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                                <span>Quản lý SV &amp; Công nợ</span>
+                            </span>
+                            <span id="mgmtTotalBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700">15</span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Bottom Academic Year & Logout -->
+            <div class="p-4 border-t border-slate-800/90 space-y-3">
+                <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                    <span>Học kỳ 1 • Năm học 2026</span>
+                    <span class="text-slate-500">v2.0</span>
+                </div>
+                <button onclick="handleLogout()" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-800/80 hover:bg-rose-600/90 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Đăng xuất</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 2. MAIN CONTENT WRAPPER -->
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <!-- TOP HEADER -->
+            <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-8 h-18 py-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 flex-1 max-w-xl">
+                    <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Global Quick Search -->
+                    <div class="relative flex-1" id="searchWrapper">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="globalSearchInput" autocomplete="off"
+                                onfocus="openSearchDropdown()"
+                                oninput="handleSearchInput(this.value)"
+                                onkeydown="if(event.key==='Enter') submitSearchFromInput()"
+                                placeholder="Tìm kiếm nhanh theo MSSV hoặc Họ tên (VD: SV001, Trần Thị Bích)..."
+                                class="w-full pl-10 pr-20 py-2.5 text-sm bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-blue-500 rounded-xl focus:outline-none focus:ring-3 focus:ring-blue-500/15 transition">
+                            <button onclick="submitSearchFromInput()" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold shadow-2xs transition cursor-pointer">
+                                Tra cứu
+                            </button>
+                        </div>
+
+                        <!-- Autocomplete Suggestions Dropdown -->
+                        <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-50 max-h-80 overflow-y-auto">
+                            <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                                <span>Danh sách sinh viên gợi ý</span>
+                                <span id="searchMatchCount">0 hồ sơ</span>
+                            </div>
+                            <div id="searchSuggestionsList" class="divide-y divide-slate-100"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Notification Bell & Authenticated Role Badge -->
+                <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+                    <div class="relative">
+                        <button onclick="toggleNotificationMenu()" class="relative p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition" aria-label="Thông báo">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                        </button>
+
+                        <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-50">
+                            <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                                <span class="font-display font-bold text-sm text-slate-900">Thông báo hệ thống</span>
+                                <span class="text-xs text-blue-600 font-medium">Mới nhất</span>
+                            </div>
+                            <div class="divide-y divide-slate-100 text-xs">
+                                <div class="p-3.5 hover:bg-slate-50 transition">
+                                    <div class="font-semibold text-slate-900">Mở cổng đăng ký &amp; đóng học phí HK1 - 2026</div>
+                                    <p class="text-slate-500 mt-0.5">Sinh viên hoàn thành nghĩa vụ học phí trước ngày 15/12/2026.</p>
+                                    <span class="text-[11px] text-slate-400 mt-1 block">Phòng Tài chính - Kế toán</span>
+                                </div>
+                                <div class="p-3.5 hover:bg-slate-50 transition">
+                                    <div class="font-semibold text-slate-900">Đồng bộ dữ liệu điểm tích lũy học kỳ</div>
+                                    <p class="text-slate-500 mt-0.5">Dữ liệu kết quả học tập đã được cập nhật từ Phòng Đào tạo.</p>
+                                    <span class="text-[11px] text-slate-400 mt-1 block">Phòng Quản lý Đào tạo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 bg-slate-100/90 border border-slate-200/90 rounded-xl px-3.5 py-1.5">
+                        <div id="headerRoleBadge" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></div>
+                        <div class="flex flex-col">
+                            <span id="headerRoleTitle" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 leading-none">Sinh viên</span>
+                            <span id="headerUserDisplay" class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">Nguyễn Văn An</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 3. MAIN WORKSPACE CONTAINER -->
+            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+
+                <!-- Validation / Permission Alert Banner -->
+                <div id="userAlertBanner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-xl bg-rose-100 text-rose-600 shrink-0">
+                            <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-rose-900" id="userAlertTitle">Thông báo</h3>
+                            <p class="text-xs text-rose-700 mt-0.5" id="userAlertMessage"></p>
+                        </div>
+                    </div>
+                    <button onclick="dismissUserAlert()" class="text-rose-500 hover:text-rose-700 p-1">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- VIEW 1: DASHBOARD TỔNG QUAN -->
+                <section id="page-dashboard" class="space-y-6">
+                    <!-- Greeting Banner -->
+                    <div class="bg-gradient-to-r from-brand-900 via-slate-900 to-blue-950 rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+                        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-blue-200 mb-3">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+                                    <span id="greetingRolePill">Cổng thông tin Sinh viên Trực tuyến</span>
+                                </div>
+                                <h1 id="greetingTitle" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                                    Xin chào!
+                                </h1>
+                                <p id="greetingSubtitle" class="text-sm text-slate-300 mt-1.5 max-w-2xl">
+                                    Theo dõi tiến độ học tập và trạng thái học phí Học kỳ 1 - 2026 ngay bên dưới.
+                                </p>
+                            </div>
+
+                            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-4 shrink-0 min-w-[220px]">
+                                <div class="text-xs text-slate-300">Hồ sơ đang hiển thị</div>
+                                <div id="activeRecordHeader" class="font-display font-bold text-lg text-white mt-0.5">--</div>
+                                <div id="activeRecordSub" class="text-xs text-emerald-300 mt-0.5">--</div>
+                            </div>
+                        </div>
+                        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-blue-500/15 blur-2xl pointer-events-none"></div>
+                        <div class="absolute right-32 -bottom-16 w-48 h-48 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+                    </div>
+
+                    <!-- 4 KPI Cards -->
+                    <div id="dashboardKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+                    <!-- Two-Column Aggregated Information -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <!-- Left: Academic -->
+                        <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
+                            <div class="px-6 py-4 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+                                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h2 class="font-display font-bold text-slate-900 text-base">Thông Tin Đào Tạo &amp; Học Vụ</h2>
+                                        <p class="text-xs text-emerald-700 font-medium">Phòng Quản lý Đào tạo</p>
+                                    </div>
+                                </div>
+                                <button onclick="switchPage('academic')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 transition cursor-pointer">
+                                    <span>Bảng điểm</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                            <div id="dashboardAcademicContent" class="p-6 flex-1 flex flex-col justify-between space-y-5"></div>
+                        </div>
+
+                        <!-- Right: Finance -->
+                        <div id="dashboardFinanceCard" class="lg:col-span-6 bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col transition-all duration-300">
+                            <div id="dashboardFinanceHeader" class="px-6 py-4 bg-blue-50/70 border-b border-blue-100 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div id="dashboardFinanceIcon" class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+                                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h2 class="font-display font-bold text-slate-900 text-base">Thông Tin Học Phí &amp; Công Nợ</h2>
+                                        <p id="dashboardFinanceSub" class="text-xs text-blue-700 font-medium">Phòng Tài chính - Kế toán</p>
+                                    </div>
+                                </div>
+                                <button onclick="switchPage('finance')" class="text-xs font-semibold text-blue-700 hover:text-blue-900 flex items-center gap-1 transition cursor-pointer">
+                                    <span>Lịch sử thu</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                            <div id="dashboardFinanceContent" class="p-6 flex-1 flex flex-col justify-between space-y-5"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: HỒ SƠ & KẾT QUẢ HỌC TẬP -->
+                <section id="page-academic" class="hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h1 class="font-display text-2xl font-bold text-slate-900">Hồ Sơ Sinh Viên &amp; Kết Quả Học Tập</h1>
+                            <p class="text-sm text-slate-500 mt-0.5">Thông tin lý lịch trích ngang, chương trình đào tạo và bảng điểm chi tiết học kỳ</p>
+                        </div>
+                        <button onclick="switchPage('dashboard')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-2 shadow-2xs cursor-pointer">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại Tổng quan
+                        </button>
+                    </div>
+
+                    <div id="academicFullProfileCard" class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs"></div>
+
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h2 class="font-display font-bold text-base text-slate-900">Kết Quả Học Tập Học Kỳ 1 - Năm Học 2026</h2>
+                                <p class="text-xs text-slate-500">Thang điểm 10 và quy đổi điểm chữ tín chỉ</p>
+                            </div>
+                            <span id="academicGpaBadge" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold self-start sm:self-auto">
+                                GPA Tích lũy: --
+                            </span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                                        <th class="py-3.5 px-5">Mã HP</th>
+                                        <th class="py-3.5 px-5">Tên Học Phần</th>
+                                        <th class="py-3.5 px-5 text-center">Số TC</th>
+                                        <th class="py-3.5 px-5 text-center">Điểm QT</th>
+                                        <th class="py-3.5 px-5 text-center">Điểm Thi</th>
+                                        <th class="py-3.5 px-5 text-center">Tổng Kết</th>
+                                        <th class="py-3.5 px-5 text-center">Điểm Chữ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="gradesTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: CỔNG HỌC PHÍ & BIÊN LAI ĐIỆN TỬ -->
+                <section id="page-finance" class="hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h1 class="font-display text-2xl font-bold text-slate-900">Cổng Học Phí &amp; Biên Lai Điện Tử</h1>
+                            <p class="text-sm text-slate-500 mt-0.5">Bảng kê chi tiết các khoản thu học phí và lịch sử giao dịch thanh toán</p>
+                        </div>
+                        <button onclick="switchPage('dashboard')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-2 shadow-2xs cursor-pointer">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại Tổng quan
+                        </button>
+                    </div>
+
+                    <div id="financePageMaintenanceNotice" class="hidden rounded-3xl bg-amber-50 border border-amber-300 p-6 flex items-start gap-4">
+                        <div class="p-3 rounded-2xl bg-amber-100 text-amber-700 shrink-0">
+                            <i data-lucide="wrench" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-amber-950 text-base">Hệ thống Cổng thanh toán đang bảo trì định kỳ</h3>
+                            <p class="text-sm text-amber-900 mt-1">Chức năng tra cứu công nợ và thanh toán trực tuyến tạm thời gián đoạn để nâng cấp hệ thống. Dữ liệu đào tạo của bạn vẫn hoạt động bình thường. Vui lòng thử lại sau.</p>
+                        </div>
+                    </div>
+
+                    <div id="financePageActiveContent" class="space-y-6">
+                        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+                            <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h2 class="font-display font-bold text-base text-slate-900">Bảng Kê Chi Tiết Học Phí Học Kỳ 1 - 2026</h2>
+                                    <p id="tuitionUnitPriceText" class="text-xs text-slate-500">Đơn giá tín chỉ theo chương trình đào tạo</p>
+                                </div>
+                                <div id="financePagePayAction"></div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                                            <th class="py-3.5 px-5">Khoản thu</th>
+                                            <th class="py-3.5 px-5 text-center">Số lượng</th>
+                                            <th class="py-3.5 px-5 text-right">Đơn giá</th>
+                                            <th class="py-3.5 px-5 text-right">Thành tiền</th>
+                                            <th class="py-3.5 px-5 text-right">Đã thanh toán</th>
+                                            <th class="py-3.5 px-5 text-right">Còn nợ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tuitionBreakdownBody" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+                            <div class="px-6 py-4 border-b border-slate-100">
+                                <h2 class="font-display font-bold text-base text-slate-900">Lịch Sử Giao Dịch &amp; Biên Lai Điện Tử</h2>
+                                <p class="text-xs text-slate-500">Danh sách các giao dịch đã được xác nhận bởi Phòng Tài chính - Kế toán</p>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                                            <th class="py-3.5 px-5">Mã Biên Lai</th>
+                                            <th class="py-3.5 px-5">Ngày giao dịch</th>
+                                            <th class="py-3.5 px-5">Nội dung thanh toán</th>
+                                            <th class="py-3.5 px-5">Hình thức</th>
+                                            <th class="py-3.5 px-5 text-right">Số tiền</th>
+                                            <th class="py-3.5 px-5 text-right">Phiếu thu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="receiptsHistoryBody" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: QUẢN TRỊ DANH SÁCH & CÔNG NỢ (STAFF / ADMIN) -->
+                <section id="page-management" class="hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h1 class="font-display text-2xl font-bold text-slate-900">Quản Lý Hồ Sơ Sinh Viên &amp; Công Nợ Học Phí</h1>
+                            <p class="text-sm text-slate-500 mt-0.5">Tổng hợp dữ liệu liên thông giữa Phòng Đào tạo và Phòng Tài chính toàn trường</p>
+                        </div>
+                        <button onclick="exportReportCsv()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-brand-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i> Xuất báo cáo tổng hợp (.CSV)
+                        </button>
+                    </div>
+
+                    <div id="managementKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="relative flex-1 max-w-md">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="mgmtSearchInput" oninput="renderManagementTable()" placeholder="Lọc nhanh theo MSSV, Họ tên hoặc Lớp..." class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500">
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <select id="mgmtMajorFilter" onchange="renderManagementTable()" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:border-blue-500">
+                                    <option value="ALL">Tất cả Khoa / Khối ngành</option>
+                                    <option value="CNTT">Khoa Công nghệ Thông tin</option>
+                                    <option value="KINHTE">Khoa Kinh tế &amp; Tài chính</option>
+                                    <option value="OTHER">Ngành khác</option>
+                                </select>
+                                <select id="mgmtStatusFilter" onchange="renderManagementTable()" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:border-blue-500">
+                                    <option value="ALL">Tất cả Trạng thái Học phí</option>
+                                    <option value="PAID">Đã hoàn thành học phí</option>
+                                    <option value="DEBT">Còn nợ học phí</option>
+                                    <option value="RESERVED">Bảo lưu / Không phát sinh</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                                        <th class="py-3.5 px-5">MSSV</th>
+                                        <th class="py-3.5 px-5">Sinh viên</th>
+                                        <th class="py-3.5 px-5">Chuyên ngành / Lớp</th>
+                                        <th class="py-3.5 px-5">Học vụ</th>
+                                        <th class="py-3.5 px-5 text-right">Học phí HK1</th>
+                                        <th class="py-3.5 px-5 text-right">Còn nợ</th>
+                                        <th class="py-3.5 px-5">Tình trạng</th>
+                                        <th class="py-3.5 px-5 text-right">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="managementTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== 4. ONLINE PAYMENT & QR MODAL ==================== -->
+    <div id="paymentModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="qr-code" class="w-5 h-5"></i>
+                    <h3 class="font-display font-bold text-base">Cổng Thanh Toán Học Phí Trực Tuyến</h3>
+                </div>
+                <button onclick="closePaymentModal()" class="text-blue-100 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row items-center gap-5 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                    <div class="w-28 h-28 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-2xs shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-slate-900">
+                            <rect x="10" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="17" y="17" width="11" height="11" fill="currentColor"/>
+                            <rect x="65" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="72" y="17" width="11" height="11" fill="currentColor"/>
+                            <rect x="10" y="65" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="17" y="72" width="11" height="11" fill="currentColor"/>
+                            <rect x="45" y="15" width="8" height="8" fill="currentColor"/>
+                            <rect x="45" y="30" width="8" height="15" fill="currentColor"/>
+                            <rect x="15" y="45" width="15" height="8" fill="currentColor"/>
+                            <rect x="40" y="52" width="20" height="8" fill="currentColor"/>
+                            <rect x="70" y="45" width="15" height="8" fill="currentColor"/>
+                            <rect x="45" y="70" width="10" height="18" fill="currentColor"/>
+                            <rect x="65" y="65" width="22" height="10" fill="currentColor"/>
+                            <rect x="75" y="80" width="12" height="10" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="space-y-1.5 text-center sm:text-left flex-1">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-semibold">VietQR • Thanh toán tự động 24/7</span>
+                        <div class="text-sm font-bold text-slate-900" id="payModalStudentInfo">--</div>
+                        <div class="text-xs text-slate-500" id="payModalSemester">--</div>
+                        <div class="pt-1">
+                            <span class="text-xs text-slate-500 block">Số tiền thanh toán (VNĐ):</span>
+                            <input type="number" id="payModalAmountInput" min="1000" step="1000" class="mt-1 w-full px-3 py-1.5 rounded-xl border border-slate-200 font-display font-bold text-lg text-blue-700 focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-600 bg-blue-50/60 p-3.5 rounded-xl border border-blue-100">
+                    <div class="flex justify-between">
+                        <span>Đơn vị thụ hưởng:</span>
+                        <span class="font-semibold text-slate-900">Trường Đại Học Công Nghệ</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Nội dung chuyển khoản:</span>
+                        <span class="font-semibold text-blue-700" id="payModalTransferNote">--</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-1">
+                    <button onclick="closePaymentModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition cursor-pointer">
+                        Đóng
+                    </button>
+                    <button onclick="processStudentPayment()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span id="payModalConfirmBtnText">Xác nhận thanh toán</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. ELECTRONIC RECEIPT MODAL ==================== -->
+    <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-emerald-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                    <h3 class="font-display font-bold text-base">Biên Lai Thu Học Phí Điện Tử</h3>
+                </div>
+                <button onclick="closeReceiptModal()" class="text-emerald-100 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm bg-white" id="receiptModalBody"></div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2.5">
+                <button onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-white cursor-pointer">Đóng</button>
+                <button id="btnDownloadReceiptPdf" onclick="downloadReceiptNotice()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Tải phiếu thu PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

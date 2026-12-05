@@ -1,0 +1,327 @@
+{
+  "info": {
+    "name": "Student_Integration_Test",
+    "description": "Bộ kiểm thử tự động Chủ đề 04: Academic Service (5001), Finance Service (5002) & Student Portal BFF (5000). Bao gồm đầy đủ các mã trạng thái 200, 400, 404 và 503.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Academic Service (Port 5001)",
+      "item": [
+        {
+          "name": "1.1 Get All Students (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Success is true and data is array >= 15', () => {",
+                  "    pm.expect(json.success).to.eql(true);",
+                  "    pm.expect(json.data).to.be.an('array');",
+                  "    pm.expect(json.data.length).to.be.at.least(15);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{academic_url}}/api/v1/students"
+          }
+        },
+        {
+          "name": "1.2 Get Student SV001 (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Valid JSON schema for SV001', () => {",
+                  "    pm.expect(json.success).to.eql(true);",
+                  "    pm.expect(json.data.student_id).to.eql('SV001');",
+                  "    pm.expect(json.data).to.have.property('full_name');",
+                  "    pm.expect(json.data).to.have.property('major');",
+                  "    pm.expect(json.data).to.have.property('gpa');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{academic_url}}/api/v1/students/SV001"
+          }
+        },
+        {
+          "name": "1.3 Invalid Student ID Format (400 Bad Request)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "pm.test('Standard error JSON format', () => {",
+                  "    pm.expect(json.success).to.eql(false);",
+                  "    pm.expect(json.error.code).to.eql('INVALID_STUDENT_ID_FORMAT');",
+                  "    pm.expect(json.error).to.have.property('message');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{academic_url}}/api/v1/students/ABCXYZ"
+          }
+        },
+        {
+          "name": "1.4 Student Not Found SV999 (404 Not Found)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                  "const json = pm.response.json();",
+                  "pm.test('Error code is STUDENT_NOT_FOUND', () => {",
+                  "    pm.expect(json.success).to.eql(false);",
+                  "    pm.expect(json.error.code).to.eql('STUDENT_NOT_FOUND');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{academic_url}}/api/v1/students/SV999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Finance Service (Port 5002)",
+      "item": [
+        {
+          "name": "2.1 Get Tuition SV001 (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Valid tuition JSON schema', () => {",
+                  "    pm.expect(json.success).to.eql(true);",
+                  "    pm.expect(json.data.student_id).to.eql('SV001');",
+                  "    pm.expect(json.data).to.have.property('amount');",
+                  "    pm.expect(json.data).to.have.property('debt');",
+                  "    pm.expect(json.data).to.have.property('status');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance_url}}/api/v1/tuitions/SV001"
+          }
+        },
+        {
+          "name": "2.2 Invalid Student ID Format (400 Bad Request)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "pm.test('Error code is INVALID_STUDENT_ID_FORMAT', () => {",
+                  "    pm.expect(json.success).to.eql(false);",
+                  "    pm.expect(json.error.code).to.eql('INVALID_STUDENT_ID_FORMAT');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance_url}}/api/v1/tuitions/ABCXYZ"
+          }
+        },
+        {
+          "name": "2.3 Tuition Not Found SV999 (404 Not Found)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                  "const json = pm.response.json();",
+                  "pm.test('Error code is TUITION_NOT_FOUND', () => {",
+                  "    pm.expect(json.success).to.eql(false);",
+                  "    pm.expect(json.error.code).to.eql('TUITION_NOT_FOUND');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance_url}}/api/v1/tuitions/SV999"
+          }
+        },
+        {
+          "name": "2.4 Pay Tuition Invalid Amount (400 Bad Request)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "pm.test('Error code is INVALID_PAYMENT_AMOUNT', () => {",
+                  "    pm.expect(json.success).to.eql(false);",
+                  "    pm.expect(json.error.code).to.eql('INVALID_PAYMENT_AMOUNT');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": -500000,\n  \"method\": \"Postman Test\"\n}"
+            },
+            "url": "{{finance_url}}/api/v1/tuitions/SV002/pay"
+          }
+        },
+        {
+          "name": "2.5 Enable Chaos Mode (Simulate 503)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Chaos enabled', () => pm.expect(json.data.chaos_enabled).to.eql(true));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enabled\": true\n}"
+            },
+            "url": "{{finance_url}}/api/v1/chaos/toggle"
+          }
+        },
+        {
+          "name": "2.6 Get Tuition While Chaos ON (503 Service Unavailable)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 503', () => pm.response.to.have.status(503));",
+                  "const json = pm.response.json();",
+                  "pm.test('Error code is FINANCE_SERVICE_UNAVAILABLE', () => {",
+                  "    pm.expect(json.success).to.eql(false);",
+                  "    pm.expect(json.error.code).to.eql('FINANCE_SERVICE_UNAVAILABLE');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance_url}}/api/v1/tuitions/SV001"
+          }
+        },
+        {
+          "name": "2.7 Disable Chaos Mode (Restore 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Chaos disabled', () => pm.expect(json.data.chaos_enabled).to.eql(false));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enabled\": false\n}"
+            },
+            "url": "{{finance_url}}/api/v1/chaos/toggle"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Student Portal BFF (Port 5000)",
+      "item": [
+        {
+          "name": "3.1 Portal Aggregated Dashboard SV001 (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Both Academic and Finance data aggregated', () => {",
+                  "    pm.expect(json.success).to.eql(true);",
+                  "    pm.expect(json.academic.status_code).to.eql(200);",
+                  "    pm.expect(json.finance.status_code).to.eql(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{portal_url}}/api/portal/dashboard/SV001"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+[
+  {
+    "student_id": "SV001",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 18,
+    "tuition_per_credit": 700000,
+    "amount": 12600000,
+    "scholarship_discount": 0,
+    "paid": 12600000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
+    "deadline": "2026-10-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260910-001",
+        "date": "2026-09-10 09:15:22",
+        "amount": 12600000,
+        "method": "Chuyển khoản VietQR",
+        "note": "Đóng đủ học phí HK1"
+      }
+    ]
+  },
+  {
+    "student_id": "SV002",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 20,
+    "tuition_per_credit": 700000,
+    "amount": 14000000,
+    "scholarship_discount": 0,
+    "paid": 14000000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
+    "deadline": "2026-12-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260912-002",
+        "date": "2026-09-12 14:30:10",
+        "amount": 7000000,
+        "method": "Chuyển khoản ngân hàng",
+        "note": "Đóng đợt 1 (50%)"
+      },
+      {
+        "transaction_id": "TXN-20261202185314",
+        "date": "2026-12-02 18:53:14",
+        "amount": 7000000,
+        "method": "Chuyển khoản VietQR",
+        "note": "Thanh toán trực tuyến qua Student Portal"
+      }
+    ]
+  },
+  {
+    "student_id": "SV003",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 0,
+    "tuition_per_credit": 700000,
+    "amount": 0,
+    "scholarship_discount": 0,
+    "paid": 0,
+    "debt": 0,
+    "status": "BẢO LƯU - KHÔNG PHÁT SINH",
+    "deadline": "Không áp dụng",
+    "payment_history": []
+  },
+  {
+    "student_id": "SV004",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 21,
+    "tuition_per_credit": 700000,
+    "amount": 14700000,
+    "scholarship_discount": 3000000,
+    "paid": 11700000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
+    "deadline": "2026-10-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260908-004",
+        "date": "2026-09-08 10:05:00",
+        "amount": 11700000,
+        "method": "Ví điện tử VNPay",
+        "note": "Đã trừ học bổng khuyến khích học tập 3.000.000đ"
+      }
+    ]
+  },
+  {
+    "student_id": "SV005",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 18,
+    "tuition_per_credit": 650000,
+    "amount": 11700000,
+    "scholarship_discount": 0,
+    "paid": 5000000,
+    "debt": 6700000,
+    "status": "CÒN NỢ HỌC PHÍ",
+    "deadline": "2026-12-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260920-005",
+        "date": "2026-09-20 16:40:12",
+        "amount": 5000000,
+        "method": "Chuyển khoản VietQR",
+        "note": "Đóng tạm ứng học phí"
+      }
+    ]
+  },
+  {
+    "student_id": "SV006",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 19,
+    "tuition_per_credit": 750000,
+    "amount": 14250000,
+    "scholarship_discount": 5000000,
+    "paid": 9250000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
+    "deadline": "2026-10-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260905-006",
+        "date": "2026-09-05 08:20:45",
+        "amount": 9250000,
+        "method": "Chuyển khoản VietQR",
+        "note": "Đã áp dụng học bổng Xuất sắc 5.000.000đ"
+      }
+    ]
+  },
+  {
+    "student_id": "SV007",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 17,
+    "tuition_per_credit": 650000,
+    "amount": 11050000,
+    "scholarship_discount": 0,
+    "paid": 0,
+    "debt": 11050000,
+    "status": "CÒN NỢ HỌC PHÍ",
+    "deadline": "2026-12-15",
+    "payment_history": []
+  },
+  {
+    "student_id": "SV008",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 14,
+    "tuition_per_credit": 700000,
+    "amount": 9800000,
+    "scholarship_discount": 0,
+    "paid": 4800000,
+    "debt": 5000000,
+    "status": "CÒN NỢ HỌC PHÍ",
+    "deadline": "2026-11-30",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260918-008",
+        "date": "2026-09-18 11:12:33",
+        "amount": 4800000,
+        "method": "Nộp tiền mặt tại Phòng KHTC",
+        "note": "Đóng đợt 1"
+      }
+    ]
+  },
+  {
+    "student_id": "SV009",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 19,
+    "tuition_per_credit": 650000,
+    "amount": 12350000,
+    "scholarship_discount": 1500000,
+    "paid": 10850000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
+    "deadline": "2026-10-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260911-009",
+        "date": "2026-09-11 15:05:19",
+        "amount": 10850000,
+        "method": "Ví điện tử MoMo",
+        "note": "Thanh toán học phí HK1"
+      }
+    ]
+  },
+  {
+    "student_id": "SV010",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 16,
+    "tuition_per_credit": 700000,
+    "amount": 11200000,
+    "scholarship_discount": 0,
+    "paid": 8000000,
+    "debt": 3200000,
+    "status": "CÒN NỢ HỌC PHÍ",
+    "deadline": "2026-12-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260915-010",
+        "date": "2026-09-15 13:25:00",
+        "amount": 8000000,
+        "method": "Chuyển khoản ngân hàng",
+        "note": "Đóng đợt 1"
+      }
+    ]
+  },
+  {
+    "student_id": "SV011",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 17,
+    "tuition_per_credit": 650000,
+    "amount": 11050000,
+    "scholarship_discount": 0,
+    "paid": 11050000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
+    "deadline": "2026-10-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260909-011",
+        "date": "2026-09-09 10:18:40",
+        "amount": 11050000,
+        "method": "Chuyển khoản VietQR",
+        "note": "Đóng đủ học phí HK1"
+      }
+    ]
+  },
+  {
+    "student_id": "SV012",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 20,
+    "tuition_per_credit": 750000,
+    "amount": 15000000,
+    "scholarship_discount": 3000000,
+    "paid": 6000000,
+    "debt": 6000000,
+    "status": "CÒN NỢ HỌC PHÍ",
+    "deadline": "2026-12-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260914-012",
+        "date": "2026-09-14 09:50:11",
+        "amount": 6000000,
+        "method": "Ví điện tử VNPay",
+        "note": "Đóng đợt 1"
+      }
+    ]
+  },
+  {
+    "student_id": "SV013",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 18,
+    "tuition_per_credit": 600000,
+    "amount": 10800000,
+    "scholarship_discount": 0,
+    "paid": 10800000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
+    "deadline": "2026-10-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260907-013",
+        "date": "2026-09-07 17:02:15",
+        "amount": 10800000,
+        "method": "Chuyển khoản VietQR",
+        "note": "Đóng đủ học phí HK1"
+      }
+    ]
+  },
+  {
+    "student_id": "SV014",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 15,
+    "tuition_per_credit": 700000,
+    "amount": 10500000,
+    "scholarship_discount": 0,
+    "paid": 0,
+    "debt": 10500000,
+    "status": "CÒN NỢ HỌC PHÍ",
+    "deadline": "2026-12-15",
+    "payment_history": []
+  },
+  {
+    "student_id": "SV015",
+    "semester": "Học kỳ 1 - 2026-2027",
+    "credits": 18,
+    "tuition_per_credit": 650000,
+    "amount": 11700000,
+    "scholarship_discount": 1000000,
+    "paid": 10700000,
+    "debt": 0,
+    "status": "ĐÃ HOÀN THÀNH",
+    "deadline": "2026-10-15",
+    "payment_history": [
+      {
+        "transaction_id": "TXN-20260913-015",
+        "date": "2026-09-13 11:45:09",
+        "amount": 10700000,
+        "method": "Chuyển khoản ngân hàng",
+        "note": "Đã trừ học bổng Tân sinh viên 1.000.000đ"
+      }
+    ]
+  }
+]
